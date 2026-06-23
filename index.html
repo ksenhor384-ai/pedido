@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💖 Uma Pergunta Especial 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff0066, #ff99cc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.caixa {
+    width: 380px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #ff0066;
+}
+
+#pergunta {
+    margin: 25px 0;
+    font-size: 24px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+#sim {
+    background: #ff0066;
+    color: white;
+}
+
+#nao {
+    background: #444;
+    color: white;
+}
+
+#mensagem {
+    margin-top: 15px;
+    color: #ff0066;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+#final {
+    display: none;
+    color: #ff0066;
+}
+
+.coracao {
+    position: absolute;
+    font-size: 25px;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120px);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="caixa">
+
+<h1>💌 Responda com sinceridade</h1>
+
+<p id="pergunta"></p>
+
+<button id="sim">💖 SIM</button>
+<button id="nao">💔 NÃO</button>
+
+<p id="mensagem"></p>
+
+<div id="final">
+    <h2>😍 EBAAA!</h2>
+    <p>
+        Você chegou até o final ❤️😂<br>
+        Agora está oficialmente contratada para me dar carinho,
+        abraços e um cafezinho todos os dias ☕🌹
+    </p>
+</div>
+
+</div>
+
+
+<script>
+
+const perguntas = [
+    "Você gosta de mim? ❤️",
+    "Você me acha bonito? 😎",
+    "Você sairia comigo? 🌹",
+    "Você aceitaria namorar comigo? 💍",
+    "Você vai me sustentar? 😂💸"
+];
+
+let atual = 0;
+let tentativasNao = 0;
+
+const pergunta = document.getElementById("pergunta");
+const sim = document.getElementById("sim");
+const nao = document.getElementById("nao");
+const mensagem = document.getElementById("mensagem");
+
+pergunta.innerHTML = perguntas[0];
+
+
+// BOTÃO SIM
+sim.onclick = () => {
+
+    atual++;
+
+    mensagem.innerHTML = "";
+
+    // Reinicia o botão NÃO
+    tentativasNao = 0;
+    nao.style.transform = "translate(0,0) scale(1)";
+    nao.innerHTML = "💔 NÃO";
+
+    if(atual < perguntas.length) {
+        pergunta.innerHTML = perguntas[atual];
+    }
+    else {
+        pergunta.style.display = "none";
+        sim.style.display = "none";
+        nao.style.display = "none";
+        mensagem.style.display = "none";
+        document.getElementById("final").style.display = "block";
+    }
+
+};
+
+
+// BOTÃO NÃO
+nao.onclick = () => {
+
+    tentativasNao++;
+
+    const frases = [
+        "😅 Tem certeza?",
+        "🥺 Pense com carinho...",
+        "😂 Acho que você apertou errado!",
+        "❤️ O botão SIM está bem ali...",
+        "😜 Está difícil aceitar, hein?"
+    ];
+
+    mensagem.innerHTML =
+        frases[(tentativasNao - 1) % frases.length];
+
+
+    // Começa a fugir
+    if(tentativasNao >= 3) {
+
+        let x = Math.random() * 250 - 125;
+        let y = Math.random() * 100 - 50;
+
+        nao.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+    }
+
+
+    // Fica menor
+    if(tentativasNao >= 6) {
+
+        nao.style.transform += " scale(0.5)";
+
+    }
+
+
+    // Vira SIM
+    if(tentativasNao >= 10) {
+
+        nao.innerHTML = "💖 SIM";
+
+    }
+
+};
+
+
+// CHUVA DE CORAÇÕES
+setInterval(() => {
+
+    let coracao = document.createElement("div");
+
+    coracao.classList.add("coracao");
+
+    coracao.innerHTML = "❤️";
+
+    coracao.style.left =
+    Math.random() * 100 + "vw";
+
+
+    coracao.style.fontSize =
+    (Math.random() * 20 + 15) + "px";
+
+
+    document.body.appendChild(coracao);
+
+
+    setTimeout(() => {
+
+        coracao.remove();
+
+    }, 5000);
+
+
+}, 300);
+
+</script>
+
+</body>
+</html>
